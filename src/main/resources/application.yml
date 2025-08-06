@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      database: productdb
+      uri: mongodb+srv://dipeshnayak1:y7hxBE9J2aOzrjoP@reactivecollection.zm1nu3r.mongodb.net/?retryWrites=true&w=majority
+
+logging:
+  level:
+    org:
+      springframework:
+        data:
+          mongodb: DEBUG
+      mongodb: DEBUG
