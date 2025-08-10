@@ -35,7 +35,7 @@ public class ProductServiceImplTest {
         LocalDateTime now = LocalDateTime.now();
         
         product = Product.builder()
-                .id("1")
+                .id(Long.valueOf("1"))
                 .name("Test Product")
                 .description("Test Description")
                 .price(new java.math.BigDecimal("100.0"))
@@ -68,7 +68,7 @@ public class ProductServiceImplTest {
     public void testGetProductById() {
         when(productRepository.findById("1")).thenReturn(Mono.just(product));
 
-        Mono<ProductDTO> result = productService.getProductById("1");
+        Mono<ProductDTO> result = productService.getProductById(Long.valueOf("1"));
 
         StepVerifier.create(result)
                 .expectNext(productDTO)

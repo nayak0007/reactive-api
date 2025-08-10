@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Service
@@ -23,7 +24,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Mono<ProductDTO> getProductById(String id) {
+    public Mono<ProductDTO> getProductById(Long id) {
         return productRepository.findById(id)
                 .map(this::mapToDTO);
     }
@@ -33,27 +34,27 @@ public class ProductServiceImpl implements ProductService {
         Product product = mapToEntity(productDTO);
         product.setCreatedAt(LocalDateTime.now());
         product.setUpdatedAt(LocalDateTime.now());
-        
+
         return productRepository.save(product)
                 .map(this::mapToDTO);
     }
 
     @Override
-    public Mono<ProductDTO> updateProduct(String id, ProductDTO productDTO) {
+    public Mono<ProductDTO> updateProduct(Long id, ProductDTO productDTO) {
         return productRepository.findById(id)
                 .flatMap(existingProduct -> {
                     existingProduct.setName(productDTO.getName());
                     existingProduct.setDescription(productDTO.getDescription());
                     existingProduct.setPrice(productDTO.getPrice());
                     existingProduct.setUpdatedAt(LocalDateTime.now());
-                    
+
                     return productRepository.save(existingProduct);
                 })
                 .map(this::mapToDTO);
     }
 
     @Override
-    public Mono<Void> deleteProduct(String id) {
+    public Mono<Void> deleteProduct(Long id) {
         return productRepository.deleteById(id);
     }
 
@@ -65,25 +66,22 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Flux<ProductDTO> findProductsByMaxPrice(Double maxPrice) {
-        java.math.BigDecimal maxPriceBigDecimal = new java.math.BigDecimal(maxPrice.toString());
-        return productRepository.findByPriceLessThanEqual(maxPriceBigDecimal)
+        return productRepository.findByPriceLessThanEqual(new BigDecimal(maxPrice))
                 .map(this::mapToDTO);
     }
 
-    // Helper method to map Product entity to ProductDTO
     private ProductDTO mapToDTO(Product product) {
         return ProductDTO.builder()
-                .id(product.getId())
+                .id(product.getId() != null ? product.getId().toString() : null)
                 .name(product.getName())
                 .description(product.getDescription())
                 .price(product.getPrice())
                 .build();
     }
 
-    // Helper method to map ProductDTO to Product entity
     private Product mapToEntity(ProductDTO productDTO) {
         return Product.builder()
-                .id(productDTO.getId())
+                .id(productDTO.getId() != null ? Long.parseLong(productDTO.getId()) : null)
                 .name(productDTO.getName())
                 .description(productDTO.getDescription())
                 .price(productDTO.getPrice())

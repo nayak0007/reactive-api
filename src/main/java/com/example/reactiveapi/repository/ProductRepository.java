@@ -1,18 +1,15 @@
 package com.example.reactiveapi.repository;
 
 import com.example.reactiveapi.model.Product;
-import org.springframework.data.mongodb.repository.Query;
-import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
+import org.springframework.data.r2dbc.repository.R2dbcRepository;
+import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Flux;
 
 import java.math.BigDecimal;
 
-public interface ProductRepository extends ReactiveMongoRepository<Product, String> {
+public interface ProductRepository extends R2dbcRepository<Product, Long> {
 
-    // Find products by name containing the search term (case-insensitive)
-    @Query("{ 'name': { $regex: ?0, $options: 'i' } }")
     Flux<Product> findByNameContainingIgnoreCase(String name);
-    
-    // Find products with price less than or equal to the specified value
+
     Flux<Product> findByPriceLessThanEqual(BigDecimal price);
 }

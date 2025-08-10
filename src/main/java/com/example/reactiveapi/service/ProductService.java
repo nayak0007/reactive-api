@@ -10,16 +10,16 @@ public interface ProductService {
     Flux<ProductDTO> getAllProducts();
     
     // Get product by ID
-    Mono<ProductDTO> getProductById(String id);
+    Mono<ProductDTO> getProductById(Long id);
     
     // Create a new product
     Mono<ProductDTO> createProduct(ProductDTO productDTO);
     
     // Update an existing product
-    Mono<ProductDTO> updateProduct(String id, ProductDTO productDTO);
+    Mono<ProductDTO> updateProduct(Long id, ProductDTO productDTO);
     
     // Delete a product
-    Mono<Void> deleteProduct(String id);
+    Mono<Void> deleteProduct(Long id);
     
     // Search products by name
     Flux<ProductDTO> searchProductsByName(String name);

@@ -59,7 +59,7 @@ public class ProductControllerTest {
     @Test
     public void testGetProductById() {
         ProductDTO product = productList.get(0);
-        when(productService.getProductById("1")).thenReturn(Mono.just(product));
+        when(productService.getProductById(1L)).thenReturn(Mono.just(product));
 
         webTestClient.get()
                 .uri("/api/products/1")
@@ -72,7 +72,7 @@ public class ProductControllerTest {
 
     @Test
     public void testGetProductById_NotFound() {
-        when(productService.getProductById("99")).thenReturn(Mono.empty());
+        when(productService.getProductById(Long.valueOf("99"))).thenReturn(Mono.empty());
 
         webTestClient.get()
                 .uri("/api/products/99")
@@ -103,7 +103,7 @@ public class ProductControllerTest {
         ProductDTO updateProduct = ProductDTO.builder().name("Updated Laptop").description("Updated description").price(new java.math.BigDecimal("1300.0")).build();
         ProductDTO updatedProduct = ProductDTO.builder().id("1").name("Updated Laptop").description("Updated description").price(new java.math.BigDecimal("1300.0")).build();
 
-        when(productService.updateProduct(anyString(), any(ProductDTO.class))).thenReturn(Mono.just(updatedProduct));
+        when(productService.updateProduct(Long.valueOf(anyString()), any(ProductDTO.class))).thenReturn(Mono.just(updatedProduct));
 
         webTestClient.put()
                 .uri("/api/products/1")
@@ -117,14 +117,14 @@ public class ProductControllerTest {
 
     @Test
     public void testDeleteProduct() {
-        when(productService.deleteProduct("1")).thenReturn(Mono.empty());
+        when(productService.deleteProduct(Long.valueOf("1"))).thenReturn(Mono.empty());
 
         webTestClient.delete()
                 .uri("/api/products/1")
                 .exchange()
                 .expectStatus().isNoContent();
 
-        Mockito.verify(productService).deleteProduct("1");
+        Mockito.verify(productService).deleteProduct(Long.valueOf("1"));
     }
 
     @Test

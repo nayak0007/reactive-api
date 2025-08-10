@@ -24,7 +24,7 @@ public class ProductController {
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public Mono<ResponseEntity<ProductDTO>> getProductById(@PathVariable String id) {
+    public Mono<ResponseEntity<ProductDTO>> getProductById(@PathVariable Long id) {
         return productService.getProductById(id)
                 .map(ResponseEntity::ok)
                 .defaultIfEmpty(ResponseEntity.notFound().build());
@@ -38,7 +38,7 @@ public class ProductController {
 
     @PutMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Mono<ResponseEntity<ProductDTO>> updateProduct(
-            @PathVariable String id,
+            @PathVariable Long id,
             @Valid @RequestBody ProductDTO productDTO) {
         return productService.updateProduct(id, productDTO)
                 .map(ResponseEntity::ok)
@@ -47,7 +47,7 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public Mono<Void> deleteProduct(@PathVariable String id) {
+    public Mono<Void> deleteProduct(@PathVariable Long id) {
         return productService.deleteProduct(id);
     }
 
@@ -55,7 +55,7 @@ public class ProductController {
     public Flux<ProductDTO> searchProducts(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) Double maxPrice) {
-        
+
         if (name != null && !name.isEmpty()) {
             return productService.searchProductsByName(name);
         } else if (maxPrice != null) {
@@ -63,12 +63,5 @@ public class ProductController {
         } else {
             return productService.getAllProducts();
         }
-    }
-
-    // Endpoint that demonstrates server-sent events (SSE)
-    @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<ProductDTO> streamAllProducts() {
-        return productService.getAllProducts()
-                .delayElements(java.time.Duration.ofMillis(100));
     }
 }
